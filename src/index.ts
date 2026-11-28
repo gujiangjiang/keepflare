@@ -31,7 +31,7 @@ export default {
   /** Cron Trigger：每分钟驱动保活调度引擎 */
   async scheduled(_controller: ScheduledController, env: Env, ctx: ExecutionContext) {
     ctx.waitUntil(
-      runDueTasks(env).catch((e) => console.error('runDueTasks failed:', e)),
+      runDueTasks(env).catch((e: unknown) => console.error('runDueTasks failed:', e)),
     );
   },
 };

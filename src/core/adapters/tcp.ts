@@ -83,7 +83,7 @@ async function tryRead(socket: ReturnType<typeof connect>, ms: number): Promise<
   const chunks: string[] = [];
   const decoder = new TextDecoder();
   try {
-    const timer = promiseTimeout(ms, 'read timeout');
+    const timer = promiseTimeout(ms);
     while (chunks.join('').length < 4096) {
       const result = (await Promise.race([reader.read(), timer.promise])) as
         | { done: boolean; value?: Uint8Array }
