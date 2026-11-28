@@ -1,0 +1,28 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "keepflare",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-11-01",
+  "workers_dev": true,
+  // 每分钟触发一次保活调度引擎
+  "triggers": {
+    "crons": ["* * * * *"]
+  },
+  // 静态前端资源；/api/* 始终交给 Worker 处理
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  // 部署前请先 `wrangler d1 create keepflare` 并把 database_id 替换为真实值
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "keepflare",
+      "database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+    }
+  ],
+  "observability": {
+    "enabled": true
+  }
+}

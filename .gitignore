@@ -1,0 +1,14 @@
+# 依赖
+node_modules/
+
+# Wrangler / Cloudflare 本地状态
+.wrangler/
+.dev.vars
+.dev.vars.*
+dist/
+
+# 编辑器 / 系统
+.DS_Store
+.idea/
+.vscode/
+*.log
