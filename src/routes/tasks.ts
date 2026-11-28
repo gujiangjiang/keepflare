@@ -21,7 +21,8 @@ interface TaskInput {
 function parseInput(raw: Record<string, unknown>): { input: TaskInput; error: string | null } {
   const name = String(raw['name'] ?? '').trim();
   const type = String(raw['type'] ?? '').trim();
-  const config = safeJsonParse<Record<string, unknown>>((raw['config'] ?? {}) as string, (raw['config'] ?? {}) as Record<string, unknown>);
+  const rawConfig = raw['config'];
+  const config = typeof rawConfig === 'string' ? safeJsonParse<Record<string, unknown>>(rawConfig, {}) : ((rawConfig ?? {}) as Record<string, unknown>);
   const interval = Number(raw['interval_minutes'] ?? 60);
 
   if (!name || name.length > 100) return { input: null as unknown as TaskInput, error: '任务名称必填且不超过 100 字' };
