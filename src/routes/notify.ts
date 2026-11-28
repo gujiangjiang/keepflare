@@ -8,13 +8,13 @@ export const notifyRoutes = new Hono<AppEnv>()
   .use('*', authMiddleware)
 
   /** 获取渠道类型声明 + 当前用户已配置渠道 */
-  .get('/notify', (c) => {
+  .get('/', (c) => {
     const user = c.get('user');
     return c.json({ channel_types: CHANNEL_TYPES, channels: parseChannels(user.notify_channels) });
   })
 
   /** 保存通知渠道配置 */
-  .put('/notify', async (c) => {
+  .put('/', async (c) => {
     const body = await (async () => {
       try {
         return (await c.req.json()) as { channels?: NotifyChannel[] };
@@ -43,7 +43,7 @@ export const notifyRoutes = new Hono<AppEnv>()
   })
 
   /** 发送测试消息（使用已保存的指定渠道） */
-  .post('/notify/test', async (c) => {
+  .post('/test', async (c) => {
     const body = await (async () => {
       try {
         return (await c.req.json()) as { index?: number };

@@ -15,7 +15,7 @@ const app = new Hono<AppEnv>();
 app.route('/api/auth', authRoutes);
 app.route('/api/tasks', taskRoutes);
 app.route('/api/logs', logRoutes);
-app.route('/api', notifyRoutes);
+app.route('/api/notify', notifyRoutes);
 app.route('/api/admin', adminRoutes);
 app.route('/api', miscRoutes);
 
