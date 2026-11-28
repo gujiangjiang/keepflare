@@ -50,8 +50,10 @@ npm run typecheck         # tsc --noEmit，提交前必须通过
 npm run deploy            # 部署到 Cloudflare
 npm run db:schema:local   # 应用本地 D1 表结构
 npm run db:schema:remote  # 应用远程 D1 表结构
-curl "http://localhost:8787/__scheduled?cron=*+*+*+*+*"   # 手动触发调度
+bash scripts/smoke.sh     # 冒烟测试（需先启动 npm run dev），10 项端到端检查
 ```
+
+> 手动触发本地调度：`POST http://localhost:8787/cdn-cgi/local/explorer/api/local/scheduled?worker=keepflare`，body `{"cron":"* * * * *"}`（wrangler ≥4.16 的 Local Explorer API；旧版为 GET /__scheduled）。
 
 ## 4. 提交规范（必须遵守）
 
