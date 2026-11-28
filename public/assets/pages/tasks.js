@@ -14,6 +14,7 @@ export default {
       loading: true,
       tasks: [],
       adapters: store.adapters || [],
+      NOTIFY_ON_LABELS,
       search: '',
       typeFilter: '',
       // 编辑器
@@ -56,7 +57,7 @@ export default {
     clearInterval(this.clock);
   },
   methods: {
-    fmtTime, fmtInterval, NOTIFY_ON_LABELS,
+    fmtTime, fmtInterval,
     countdown(t) {
       if (!t.enabled) return '已停用';
       const diff = t.next_run_at - this.now;

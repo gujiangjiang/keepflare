@@ -6,7 +6,7 @@ import { store, toast, fmtTime, fmtInterval, fmtCountdown, NOTIFY_ON_LABELS } fr
  */
 export default {
   data() {
-    return { loading: true, stats: null, tasks: [], recentLogs: [] };
+    return { loading: true, stats: null, tasks: [], recentLogs: [], NOTIFY_ON_LABELS };
   },
   async mounted() {
     await this.refresh();
@@ -16,7 +16,7 @@ export default {
     clearInterval(this.timer);
   },
   methods: {
-    fmtTime, fmtInterval, fmtCountdown, NOTIFY_ON_LABELS,
+    fmtTime, fmtInterval, fmtCountdown,
     adapterMeta(type) {
       return (store.adapters || []).find((a) => a.type === type) || { icon: '❓', name: type };
     },
