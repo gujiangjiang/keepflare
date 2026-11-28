@@ -16,7 +16,7 @@ export default {
     clearInterval(this.timer);
   },
   methods: {
-    fmtTime, fmtInterval, fmtCountdown,
+    fmtTime, fmtInterval, fmtCountdown, NOTIFY_ON_LABELS,
     adapterMeta(type) {
       return (store.adapters || []).find((a) => a.type === type) || { icon: '❓', name: type };
     },
