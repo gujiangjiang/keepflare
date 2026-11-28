@@ -15,6 +15,7 @@ export const store = reactive({
   theme: localStorage.getItem('keepflare_theme') || 'dark',
   site: { site_name: 'KeepFlare', announcement: '', registration_enabled: true },
   toasts: [],
+  adapters: [],
 });
 
 let toastSeq = 0;

@@ -1,4 +1,4 @@
-import { api } from '../api.js';
+import { api, ensureAdapters } from '../api.js';
 import { store, toast, go, fmtTime, fmtInterval, fmtCountdown, NOTIFY_ON_LABELS } from '../store.js';
 
 function emptyForm() {
@@ -42,11 +42,8 @@ export default {
   },
   async mounted() {
     try {
-      if (!this.adapters.length) {
-        const data = await api('/adapters');
-        this.adapters = data.adapters;
-        store.adapters = data.adapters;
-      }
+      await ensureAdapters();
+      this.adapters = store.adapters;
       await this.refresh();
     } catch (e) {
       toast(e.message, 'error');

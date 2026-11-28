@@ -1,5 +1,17 @@
 import { store, clearAuth, go } from './store.js';
 
+/** 拉取适配器元信息（幂等，多页面共享） */
+export async function ensureAdapters() {
+  if (store.adapters.length) return store.adapters;
+  try {
+    const data = await api('/adapters');
+    store.adapters = data.adapters;
+  } catch {
+    /* 忽略，页面各自有兜底显示 */
+  }
+  return store.adapters;
+}
+
 /**
  * API 请求封装：自动携带 JWT；401 自动登出跳转；错误统一抛出中文 message
  */

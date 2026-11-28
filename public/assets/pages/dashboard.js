@@ -1,4 +1,4 @@
-import { api } from '../api.js';
+import { api, ensureAdapters } from '../api.js';
 import { store, toast, fmtTime, fmtInterval, fmtCountdown, NOTIFY_ON_LABELS } from '../store.js';
 
 /**
@@ -9,6 +9,8 @@ export default {
     return { loading: true, stats: null, tasks: [], recentLogs: [], NOTIFY_ON_LABELS };
   },
   async mounted() {
+    await ensureAdapters();
+    this.adapters = store.adapters;
     await this.refresh();
     this.timer = setInterval(() => this.refresh(true), 30000);
   },

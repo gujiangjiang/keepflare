@@ -1,4 +1,4 @@
-import { api } from '../api.js';
+import { api, ensureAdapters } from '../api.js';
 import { store, setAuth, toast, go } from '../store.js';
 
 /**
@@ -40,6 +40,7 @@ export default {
           : { email: this.form.email.trim(), password: this.form.password };
         const data = await api(path, { method: 'POST', body: payload });
         setAuth(data.token, data.user);
+        ensureAdapters();
         toast(this.mode === 'register' ? `欢迎加入，${data.user.username}！` : `欢迎回来，${data.user.username}！`, 'success');
         go('dashboard');
       } catch (e) {
